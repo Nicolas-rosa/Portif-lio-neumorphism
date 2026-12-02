@@ -1,152 +1,154 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
-// Estilização do Círculo
-const StyledComponent = styled.div`
-    border: 2px solid rgba(64, 191, 255, 0.5);
-    border-radius: 50%;
-    transition: all 0.3s ease;
-    background: linear-gradient(145deg, #c7c7c7, #b0b0b0); // Gradiente de fundo
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20vw; /* Usando vw para responsividade */
-    height: 20vw; /* Usando vw para responsividade */
-    max-width: 220px; /* Limita o tamanho máximo */
-    max-height: 220px; /* Limita o tamanho máximo */
-    margin: 20px;
-    box-shadow: 
-        15px 15px 30px rgba(0, 0, 0, 0.3), // Sombra mais escura para profundidade
-        -15px -15px 30px rgba(255, 255, 255, 0.7); // Sombra mais clara para iluminação
-    animation: fade-in 1s ease-in-out;
-    transition: box-shadow 0.3s ease;
+const theme = {
+  bg: '#e0e5ec',
+  text: '#4a5568',
+  textMuted: '#718096',
+  accent: '#3b82f6',
+  track: '#d1d9e6',
+  shadowLight: '#ffffff',
+  shadowDark: '#a3b1c6',
+};
 
-    &:hover {
-        background: linear-gradient(145deg, #e6e6e6, #ffffff);
-        animation: pulse 0.6s infinite;
-        box-shadow: 
-            20px 20px 40px rgba(0, 0, 0, 0.4),
-            -20px -20px 40px rgba(255, 255, 255, 0.8); // Efeito de hover mais intenso
-    }
-
-    @keyframes pulse {
-        0% {
-            transform: scale(1);
-        }
-        50% {
-            transform: scale(1.2);
-        }
-        100% {
-            transform: scale(1);
-        }
-    }
-
-    @media (max-width: 600px) {
-     
-        width: 23vw; /* Aumenta a largura em telas menores */
-        height: 23vw; /* Aumenta a altura em telas menores */
-    }
-    @media (max-width: 300px) {
-     
-     width: 30vw; /* Aumenta a largura em telas menores */
-     height: 30vw; /* Aumenta a altura em telas menores */
- }
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 `;
 
-// Estilização do Círculo Interno
-const InnerCircle = styled.div`
-    position: relative;
-    width: 14vw; /* Usando vw para responsividade */
-    height: 14vw; /* Usando vw para responsividade */
-    max-width: 140px; /* Limita o tamanho máximo */
-    max-height: 140px; /* Limita o tamanho máximo */
-    background: linear-gradient(145deg, #c7c7c7, #b0b0b0);
-    border-radius: 50%;
-    box-shadow: 
-        inset -10px 10px 20px rgba(255, 255, 255, 0.8),
-        inset 10px -10px 20px rgba(0, 0, 0, 0.2);
-    transition: box-shadow 0.3s ease;
+const Circle = ({ percentage = 0, color = theme.accent, label }) => {
+  // Garante que a porcentagem fique sempre entre 0 e 100
+  const safePercentage = Math.min(100, Math.max(0, Number(percentage) || 0));
 
-    &:hover {
-        box-shadow: 
-            inset -5px 5px 10px rgba(255, 255, 255, 0.6),
-            inset 5px -5px 10px rgba(0, 0, 0, 0.1);
-    }
+  const size = 140;
+  const strokeWidth = 10;
+  const center = size / 2;
+  const radius = center - strokeWidth; // 60px com margem exata para a borda arredondada não cortar
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (safePercentage / 100) * circumference;
 
-    @media (max-width: 600px) {
-        width: 14vw; /* Aumenta a largura do círculo interno em telas menores */
-        height: 14vw; /* Aumenta a altura do círculo interno em telas menores */
-    }
-    @media (max-width: 300px) {
-     
-     width: 24vw; /* Aumenta a largura em telas menores */
-     height: 24vw; /* Aumenta a altura em telas menores */
- }
-`;
+  return (
+    <OuterRing
+      role="progressbar"
+      aria-valuenow={safePercentage}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label || `Progresso: ${safePercentage}%`}
+    >
+      <InnerWell>
+        <ProgressSvg viewBox={`0 0 ${size} ${size}`}>
+          {/* Trilho de fundo */}
+          <TrackCircle
+            cx={center}
+            cy={center}
+            r={radius}
+            strokeWidth={strokeWidth}
+          />
 
-// Estilização do Círculo de Progresso
-const StyledCircle = styled.circle`
-    transition: all 0.5s ease-in-out;
-`;
+          {/* Barra de progresso iniciando no topo (12h) */}
+          <ProgressArc
+            cx={center}
+            cy={center}
+            r={radius}
+            stroke={color}
+            strokeWidth={strokeWidth}
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            transform={`rotate(-90 ${center} ${center})`}
+          />
 
-// Estilização do Texto de Porcentagem
-const PercentageText = styled.text`
-    font-size: 3.2rem; /* Aumentado de 2rem para 3.2rem */
-    font-weight: bolder;
-    fill: ${({ color }) => color};
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    transition: text-shadow 0.3s ease;
+          {/* Texto proporcional ao viewBox */}
+          <PercentageText x="50%" y={label ? '46%' : '50%'} $color={color}>
+            {safePercentage}%
+          </PercentageText>
 
-    &:hover {
-        text-shadow: 
-            2px 2px 4px rgba(0, 217, 255, 0.2),
-            2px 2px 10px rgba(0, 170, 255, 0.3),
-            2px 2px 20px rgba(0, 170, 255, 0.2);
-    }
-
-    @media (max-width: 600px) {
-        font-size: 3.3rem; /* Aumenta o tamanho da fonte em telas menores */
-    }
-    @media (max-width: 300px) {
-     font-size: 3rem;
- }
-`;
-
-const Circle = ({ percentage, color }) => {
-    const radius = 60; // Raio do círculo
-    const circumference = 2 * Math.PI * radius;
-    const offset = circumference - (percentage / 100) * circumference;
-
-    return (
-        <StyledComponent>
-            <InnerCircle className='neumorphismIN'>
-                <svg width="100%" height="100%" viewBox="0 0 140 140"> {/* Ajustando o viewBox */}
-                    <circle
-                        className="text-gray-400 neumorphism"
-                        cx="70" // Centraliza no SVG
-                        cy="70" // Centraliza no SVG
-                        r={radius}
-                        fill="none"
-                        strokeWidth="8"
-                    />
-                    <StyledCircle
-                        cx="70" // Centraliza no SVG
-                        cy="70" // Centraliza no SVG
-                        r={radius}
-                        fill="none"
-                        stroke={color}
-                        strokeWidth="9"
-                        strokeDasharray={circumference}
-                        strokeDashoffset={offset}
-                        strokeLinecap="round"
-                    />
-                    <PercentageText x="50%" y="50%" textAnchor="middle" dy=".3em" color={color}>
-                        {percentage}%
-                    </PercentageText>
-                </svg>
-            </InnerCircle>
-        </StyledComponent>
-    );
+          {label && (
+            <LabelText x="50%" y="65%">
+              {label}
+            </LabelText>
+          )}
+        </ProgressSvg>
+      </InnerWell>
+    </OuterRing>
+  );
 };
 
 export default Circle;
+
+/* ==================== STYLED COMPONENTS ==================== */
+
+const OuterRing = styled.div`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(150px, 18vw, 210px);
+  height: clamp(150px, 18vw, 210px);
+  padding: 1.1rem;
+  border-radius: 50%;
+  background-color: ${theme.bg};
+  box-shadow: 10px 10px 20px ${theme.shadowDark}, -10px -10px 20px ${theme.shadowLight};
+  animation: ${fadeIn} 0.5s ease-out;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 14px 14px 26px ${theme.shadowDark}, -14px -14px 26px ${theme.shadowLight};
+  }
+`;
+
+const InnerWell = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background-color: ${theme.bg};
+  /* Direção da luz consistente com OuterRing (topo-esquerda claro, base-direita escuro) */
+  box-shadow: inset 6px 6px 12px ${theme.shadowDark}, inset -6px -6px 12px ${theme.shadowLight};
+`;
+
+const ProgressSvg = styled.svg`
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+`;
+
+const TrackCircle = styled.circle`
+  fill: none;
+  stroke: ${theme.track};
+  opacity: 0.7;
+`;
+
+const ProgressArc = styled.circle`
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
+`;
+
+const PercentageText = styled.text`
+  font-size: 26px; /* Proporcional ao viewBox 140x140 (evita corte) */
+  font-weight: 800;
+  fill: ${({ $color }) => $color || theme.text};
+  text-anchor: middle;
+  dominant-baseline: central;
+`;
+
+const LabelText = styled.text`
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: ${theme.textMuted};
+  text-anchor: middle;
+  dominant-baseline: central;
+`;
