@@ -1,26 +1,69 @@
 import React, { useState } from 'react';
-import { 
-  Briefcase, 
-  GraduationCap, 
-  Languages, 
-  Award, 
-  Linkedin, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Github 
+import styled from 'styled-components';
+import {
+  Briefcase,
+  GraduationCap,
+  Award,
+  Linkedin,
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Globe,
+  Cpu,
+  Download,
 } from 'lucide-react';
+
+const theme = {
+  bg: '#e0e5ec',
+  text: '#334155',
+  textMuted: '#64748b',
+  accent: '#3b82f6',
+  shadowLight: '#ffffff',
+  shadowDark: '#a3b1c6',
+};
 
 const personalInfo = {
   name: 'Nicolas França Castro Rosa',
+  role: 'Desenvolvedor Full-Stack',
   age: 19,
-  contact: {
-    email: 'nicolasfrancacastrorosa@gmail.com',
-    phone: '(84) 98645-5285',
-    location: 'Natal, RN',
-    linkedin: 'https://www.linkedin.com/in/nicolas-rosa-dev',
-    github: 'https://github.com/nicolas-rosa'
-  }
+  contacts: [
+    {
+      id: 'email',
+      label: 'nicolasfrancacastrorosa@gmail.com',
+      href: 'mailto:nicolasfrancacastrorosa@gmail.com',
+      icon: Mail,
+      external: false,
+    },
+    {
+      id: 'phone',
+      label: '(84) 98645-5285',
+      href: 'tel:+5584986455285',
+      icon: Phone,
+      external: false,
+    },
+    {
+      id: 'location',
+      label: 'Natal, RN',
+      href: null,
+      icon: MapPin,
+      external: false,
+    },
+    {
+      id: 'linkedin',
+      label: '://linkedin.com',
+      href: 'https://www.://linkedin.com',
+      icon: Linkedin,
+      external: true,
+    },
+    {
+      id: 'github',
+      label: '://github.com',
+      href: 'https://://github.com',
+      icon: Github,
+      external: true,
+    },
+  ],
 };
 
 const skills = [
@@ -31,12 +74,12 @@ const skills = [
   'Facilidade em Aprender',
   'Gerenciamento de Projetos',
   'Marketing Digital',
-  'Lógica Algorítmica'
+  'Lógica Algorítmica',
 ];
 
 const languages = [
   { language: 'Inglês', level: 'Intermediário' },
-  { language: 'Norueguês', level: 'Básico' }
+  { language: 'Norueguês', level: 'Básico' },
 ];
 
 const experiences = [
@@ -48,8 +91,8 @@ const experiences = [
       'Desenvolvimento Web com React, Tailwind e Node.js',
       'Implementação de sistemas de segurança e ERP',
       'Criação de conteúdo para redes sociais e campanhas de marketing digital',
-      'Gerenciamento de projetos com ferramentas como Corel Draw e Canvas'
-    ]
+      'Gerenciamento de projetos com ferramentas como Corel Draw e Canva',
+    ],
   },
   {
     title: 'Auxiliar de Faturamento',
@@ -59,8 +102,8 @@ const experiences = [
       'Domínio do sistema Winthor para emissão de notas fiscais',
       'Suporte de TI e resolução de problemas técnicos',
       'Atendimento ao público e desenvolvimento de habilidades de comunicação',
-      'Organização e gestão de documentos da filial'
-    ]
+      'Organização e gestão de documentos da filial',
+    ],
   },
   {
     title: 'Auxiliar Administrativo',
@@ -69,9 +112,9 @@ const experiences = [
     highlights: [
       'Suporte a projetos em fase de testes com foco em organização e controle de produção',
       'Criação e manutenção de planilhas de registros de ordens de produção',
-      'Experiência prática em acabamento de joias e lapidação de gemas'
-    ]
-  }
+      'Experiência prática em acabamento de joias e lapidação de gemas',
+    ],
+  },
 ];
 
 const education = {
@@ -87,173 +130,523 @@ const education = {
     { name: 'Lógica Algorítmica em C', year: 2024, organization: 'Cisco Academy' },
     { name: 'Curso de Inglês', year: 2024, organization: 'APRENDA MAIS MEC' },
     { name: 'Jornada Python', hours: 8, year: 2024, organization: 'Hashtag' },
-    { name: 'Imersão Dev', year: 2024, organization: 'Alura' }
-  ]
+    { name: 'Imersão Dev', year: 2024, organization: 'Alura' },
+  ],
 };
 
 const Card1 = () => {
   const [activeSection, setActiveSection] = useState('experience');
 
-  const renderSection = () => {
-    const sections = {
-      experience: (
-        <div className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center text-blue-600 
-            animate-fade-in-down">
-            <Briefcase className="mr-2 text-blue-500 animate-pulse" /> Experiência Profissional
-          </h2>
-          {experiences.map((exp, index) => (
-            <div 
-              key={index} 
-              className="bg-[#c7c7c7] p-4 rounded-lg 
-              shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6]
-              transform transition duration-300 hover:scale-[1.02] hover:shadow-xl
-              hover:bg-blue-50 group"
-            >
-              <h3 className="font-bold text-blue-700 group-hover:text-blue-900 transition">{exp.title}</h3>
-              <p className="text-blue-500 group-hover:text-blue-600 transition">{exp.company} | {exp.period}</p>
-              <ul className="list-disc pl-5 mt-2 text-gray-700">
-                {exp.highlights.map((highlight, i) => (
-                  <li key={i} className="transition hover:text-blue-600 hover:pl-2">{highlight}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ),
-      education: (
-        <div className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center text-blue-600 
-            animate-fade-in-down">
-            <GraduationCap className="mr-2 text-blue-500 animate-pulse" /> Educação
-          </h2>
-          <div className="bg-[#c7c7c7] p-4 rounded-lg 
-            shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6]
-            transform transition duration-300 hover:scale-[1.02] hover:shadow-xl
-            hover:bg-blue-50 group">
-            <h3 className="font-bold text-blue-700 group-hover:text-blue-900 transition">Formação Atual</h3>
-            <p className="text-gray-700 group-hover:text-blue-600 transition">{education.current}</p>
-          </div>
-          <div className="bg-[#c7c7c7] p-4 rounded-lg 
-            shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6]
-            transform transition duration-300 hover:scale-[1.02] hover:shadow-xl
-            hover:bg-blue-50 group">
-            <h3 className="font-bold flex items-center text-blue-700 group-hover:text-blue-900 transition">
-              <Award className="mr-2 text-blue-500" /> Certificações
-            </h3>
-            {education.certifications.map((cert, index) => (
-              <div 
-                key={index} 
-                className="mt-2 text-gray-700 
-                transition hover:text-blue-600 hover:pl-2"
-              >
-                <p>{cert.name} ({cert.organization}, {cert.year})</p>
-                {cert.hours && <p className="text-xs text-blue-500">{cert.hours} horas</p>}
-              </div>
-            ))}
-          </div>
-        </div>
-      ),
-      skills: (
-        <div className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center text-blue-600 
-            animate-fade-in-down">
-            <Languages className="mr-2 text-blue-500 animate-pulse" /> Habilidades
-          </h2>
-          <div className="bg-[#c7c7c7] p-4 rounded-lg 
-            shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6]
-            transform transition duration-300 hover:scale-[1.02] hover:shadow-xl
-            hover:bg-blue-50 group">
-            <h3 className="font-bold text-blue-700 group-hover:text-blue-900 transition">Competências Técnicas</h3>
-            <ul className="list-disc pl-5 text-gray-700">
-              {skills.map((skill, index) => (
-                <li 
-                  key={index} 
-                  className="transition hover:text-blue-600 hover:pl-2"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="bg-[#c7c7c7] p-4 rounded-lg 
-            shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6]
-            transform transition duration-300 hover:scale-[1.02] hover:shadow-xl
-            hover:bg-blue-50 group">
-            <h3 className="font-bold text-blue-700 group-hover:text-blue-900 transition">Idiomas</h3>
-            {languages.map((lang, index) => (
-              <p 
-                key={index} 
-                className="text-gray-700 
-                transition hover:text-blue-600 hover:pl-2"
-              >
-                {lang.language}: {lang.level}
-              </p>
-            ))}
-          </div>
-        </div>
-      )
-    };
-    return sections[activeSection] || null;
-  };
+  const tabs = [
+    { id: 'experience', label: 'Experiência', icon: Briefcase },
+    { id: 'education', label: 'Educação', icon: GraduationCap },
+    { id: 'skills', label: 'Habilidades', icon: Cpu },
+  ];
 
   return (
-    <div className="max-w-4xl mx-auto p-4 bg-[#c7c7c7] min-h-screen">
-      <div className="bg-[#c7c7c7] rounded-lg 
-        shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6] p-4 mb-4
-        animate-fade-in-down">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="text-center md:text-left mb-4 md:mb-0">
-            <h1 className="text-3xl font-bold text-blue-700 
-              animate-bounce-in hover:text-blue-900 transition">
-              {personalInfo.name}
-            </h1>
-            <p className="text-blue-500 text-lg animate-pulse">{personalInfo.age} anos</p>
-          </div>
-          <div className="text-center text-sm md:text-base">
-            {Object.entries(personalInfo.contact).map(([key, value], index) => (
-              <div 
-                key={index} 
-                className="flex items-center justify-center md:justify-end mb-2 md:mb-0
-                  hover:scale-105 transition duration-300"
+    <PageWrapper>
+      <ResumeContainer>
+        {/* Cabeçalho do Currículo */}
+        <HeaderCard>
+          
+            <RoleTag>{personalInfo.role}</RoleTag>
+            <FullName>{personalInfo.name}</FullName>
+            <AgeText>{personalInfo.age} anos</AgeText>
+          
+
+          <ContactList>
+            {personalInfo.contacts.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <ContactItem key={item.id}>
+                  <MiniIconWell>
+                    <IconComponent size={15} />
+                  </MiniIconWell>
+                  {item.href ? (
+                    <ContactLink
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {item.label}
+                    </ContactLink>
+                  ) : (
+                    <ContactSpan>{item.label}</ContactSpan>
+                  )}
+                </ContactItem>
+              );
+            })}
+          </ContactList>
+        </HeaderCard>
+
+        {/* Navegação por Abas Neumórficas */}
+        <TabsBar role="tablist" aria-label="Seções do currículo">
+          {tabs.map((tab) => {
+            const IconComponent = tab.icon;
+            const isActive = activeSection === tab.id;
+            return (
+              <TabButton
+                key={tab.id}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                $active={isActive}
+                onClick={() => setActiveSection(tab.id)}
               >
-                {key === 'email' && <Mail className="mr-2 text-blue-500 animate-pulse" />}
-                {key === 'phone' && <Phone className="mr-2 text-blue-500 animate-pulse" />}
-                {key === 'location' && <MapPin className="mr-2 text-blue-500 animate-pulse" />}
-                {key === 'linkedin' && <Linkedin className="mr-2 text-blue-500 animate-pulse " />}
-                {key === 'github' && <Github className="mr-2 text-blue-500 animate-pulse" />}
-                {key === 'email' ? (
-                  <a href={`mailto:${value}`} className="text-blue-700 hover:underline">{value}</a>
-                ) : (
-                  <a href={key === 'linkedin' ? value : `https://github.com/${value}`} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">{value}</a>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+                <IconComponent size={18} />
+                <span>{tab.label}</span>
+              </TabButton>
+            );
+          })}
+        </TabsBar>
 
-      <div className="flex flex-col sm:flex-row justify-center space-x-0 sm:space-x-4 mb-4">
-        {['experience', 'education', 'skills'].map(section => (
-          <button
-            key={section}
-            onClick={() => setActiveSection(section)}
-            className={`w-full sm:w-auto px-4 py-2 rounded-lg transition duration-200 ease-in-out 
-              ${activeSection === section 
-                ? 'bg-blue-200 text-blue-800 shadow-[inset_3px_3px_6px_#a8a8a8,inset_-3px_-3px_6px_#e6e6e6]' 
-                : 'bg-[#c7c7c7] text-blue-700 shadow-[5px_5px_10px_#a8a8a8,-5px_-5px_10px_#e6e6e6]'} 
-              hover:shadow-lg hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2 transition-transform transform hover:scale-105`}
-          >
-            {section === 'experience' ? 'Experiência' : section === 'education' ? 'Educação' : 'Habilidades'}
-          </button>
-        ))}
-      </div>
+        {/* Conteúdo da Aba Selecionada */}
+        <ContentArea role="tabpanel">
+          {activeSection === 'experience' && (
+            <SectionStack>
+              <SectionHeading>
+                <Briefcase size={22} />
+                <span>Experiência Profissional</span>
+              </SectionHeading>
 
-      <div className="w-full">
-        {renderSection()}
-      </div>
-    </div>
+              {experiences.map((exp) => (
+                <ItemCard key={`${exp.company}-${exp.title}`}>
+                  <ItemTop>
+                    <ItemTitle>{exp.title}</ItemTitle>
+                    <PeriodBadge>{exp.period}</PeriodBadge>
+                  </ItemTop>
+                  <CompanyName>{exp.company}</CompanyName>
+                  <BulletList>
+                    {exp.highlights.map((highlight, idx) => (
+                      <li key={idx}>{highlight}</li>
+                    ))}
+                  </BulletList>
+                </ItemCard>
+              ))}
+            </SectionStack>
+          )}
+
+          {activeSection === 'education' && (
+            <SectionStack>
+              <SectionHeading>
+                <GraduationCap size={22} />
+                <span>Formação & Certificações</span>
+              </SectionHeading>
+
+              <ItemCard>
+                <ItemTop>
+                  <ItemTitle>Formação Acadêmica Atual</ItemTitle>
+                  <PeriodBadge>Em andamento</PeriodBadge>
+                </ItemTop>
+                <CompanyName>{education.current}</CompanyName>
+              </ItemCard>
+
+              <ItemCard>
+                <SubHeading>
+                  <Award size={19} />
+                  <span>Certificações e Cursos</span>
+                </SubHeading>
+                <CertGrid>
+                  {education.certifications.map((cert) => (
+                    <CertTile key={`${cert.name}-${cert.organization}`}>
+                      <CertTitle>{cert.name}</CertTitle>
+                      <CertMeta>
+                        <span>
+                          {cert.organization} • {cert.year}
+                        </span>
+                        {cert.hours && <HoursChip>{cert.hours}h</HoursChip>}
+                      </CertMeta>
+                    </CertTile>
+                  ))}
+                </CertGrid>
+              </ItemCard>
+            </SectionStack>
+          )}
+
+          {activeSection === 'skills' && (
+            <SectionStack>
+              <SectionHeading>
+                <Cpu size={22} />
+                <span>Habilidades & Idiomas</span>
+              </SectionHeading>
+
+              <ItemCard>
+                <SubHeading>Competências Técnicas e Comportamentais</SubHeading>
+                <SkillsWrap>
+                  {skills.map((skill) => (
+                    <SkillTag key={skill}>{skill}</SkillTag>
+                  ))}
+                </SkillsWrap>
+              </ItemCard>
+
+              <ItemCard>
+                <SubHeading>
+                  <Globe size={19} />
+                  <span>Idiomas</span>
+                </SubHeading>
+                <LangGrid>
+                  {languages.map((lang) => (
+                    <LangTile key={lang.language}>
+                      <strong>{lang.language}</strong>
+                      <span>{lang.level}</span>
+                    </LangTile>
+                  ))}
+                </LangGrid>
+              </ItemCard>
+            </SectionStack>
+          )}
+        </ContentArea>
+      </ResumeContainer>
+    </PageWrapper>
   );
 };
 
 export default Card1;
+
+/* ==================== STYLED COMPONENTS ==================== */
+
+const PageWrapper = styled.section`
+  width: 100%;
+  min-height: 100vh;
+  background-color: ${theme.bg};
+  padding: 3rem 1.25rem 5rem;
+  box-sizing: border-box;
+`;
+
+const ResumeContainer = styled.div`
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+`;
+
+const HeaderCard = styled.header`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-radius: 30px;
+  background-color: ${theme.bg};
+  box-shadow: 12px 12px 24px ${theme.shadowDark}, -12px -12px 24px ${theme.shadowLight};
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+  }
+`;
+
+const IdentityBlock = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  @media (max-width: 768px) {
+    align-items: center;
+  }
+`;
+
+const RoleTag = styled.span`
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: ${theme.accent};
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: 4px 4px 8px ${theme.shadowDark}, -4px -4px 8px ${theme.shadowLight};
+  margin-bottom: 0.85rem;
+`;
+
+const FullName = styled.h1`
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.02em;
+`;
+
+const AgeText = styled.p`
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: ${theme.textMuted};
+  margin: 0;
+`;
+
+const ContactList = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+`;
+
+const ContactItem = styled.li`
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: ${theme.text};
+
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+`;
+
+const MiniIconWell = styled.span`
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: ${theme.bg};
+  color: ${theme.accent};
+  box-shadow: inset 2px 2px 5px ${theme.shadowDark}, inset -2px -2px 5px ${theme.shadowLight};
+`;
+
+const ContactLink = styled.a`
+  color: ${theme.text};
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: ${theme.accent};
+    text-decoration: underline;
+  }
+`;
+
+const ContactSpan = styled.span`
+  color: ${theme.textMuted};
+`;
+
+const TabsBar = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 22px;
+  background-color: ${theme.bg};
+  box-shadow: inset 5px 5px 10px ${theme.shadowDark}, inset -5px -5px 10px ${theme.shadowLight};
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const TabButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: none;
+  padding: 0.85rem 1.25rem;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  background-color: ${theme.bg};
+  color: ${({ $active }) => ($active ? theme.accent : theme.textMuted)};
+  box-shadow: ${({ $active }) =>
+    $active
+      ? `5px 5px 10px ${theme.shadowDark}, -5px -5px 10px ${theme.shadowLight}`
+      : 'none'};
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: ${theme.accent};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${theme.accent};
+    outline-offset: 2px;
+  }
+`;
+
+const ContentArea = styled.main`
+  width: 100%;
+`;
+
+const SectionStack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+`;
+
+const SectionHeading = styled.h2`
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0 0 0.25rem;
+
+  svg {
+    color: ${theme.accent};
+  }
+`;
+
+const SubHeading = styled.h3`
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0 0 1.15rem;
+
+  svg {
+    color: ${theme.accent};
+  }
+`;
+
+const ItemCard = styled.article`
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  border-radius: 26px;
+  background-color: ${theme.bg};
+  box-shadow: 9px 9px 18px ${theme.shadowDark}, -9px -9px 18px ${theme.shadowLight};
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+`;
+
+const ItemTop = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+`;
+
+const ItemTitle = styled.h3`
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0;
+`;
+
+const PeriodBadge = styled.span`
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: ${theme.accent};
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: inset 3px 3px 6px ${theme.shadowDark}, inset -3px -3px 6px ${theme.shadowLight};
+`;
+
+const CompanyName = styled.p`
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: ${theme.textMuted};
+  margin: 0 0 1rem;
+`;
+
+const BulletList = styled.ul`
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: ${theme.text};
+  font-size: 0.94rem;
+  line-height: 1.6;
+
+  li::marker {
+    color: ${theme.accent};
+  }
+`;
+
+const CertGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+`;
+
+const CertTile = styled.div`
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  background-color: ${theme.bg};
+  box-shadow: inset 4px 4px 8px ${theme.shadowDark}, inset -4px -4px 8px ${theme.shadowLight};
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+`;
+
+const CertTitle = styled.strong`
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: ${theme.text};
+`;
+
+const CertMeta = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: ${theme.textMuted};
+`;
+
+const HoursChip = styled.span`
+  color: ${theme.accent};
+  font-weight: 800;
+`;
+
+const SkillsWrap = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+`;
+
+const SkillTag = styled.span`
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: ${theme.text};
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: 4px 4px 8px ${theme.shadowDark}, -4px -4px 8px ${theme.shadowLight};
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: ${theme.accent};
+    transform: translateY(-2px);
+  }
+`;
+
+const LangGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+`;
+
+const LangTile = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.95rem 1.25rem;
+  border-radius: 18px;
+  background-color: ${theme.bg};
+  box-shadow: inset 4px 4px 8px ${theme.shadowDark}, inset -4px -4px 8px ${theme.shadowLight};
+
+  strong {
+    font-size: 0.95rem;
+    color: ${theme.text};
+  }
+
+  span {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: ${theme.accent};
+  }
+`;

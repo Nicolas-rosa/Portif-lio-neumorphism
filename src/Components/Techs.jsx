@@ -1,74 +1,211 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import Draggable from 'react-draggable';
+import styled from 'styled-components';
+
+// Paleta centralizada alinhada ao Header neumórfico
+const theme = {
+  bg: '#e0e5ec',
+  text: '#4a5568',
+  accent: '#3b82f6',
+  shadowLight: '#ffffff',
+  shadowDark: '#a3b1c6',
+};
+
 const Techs = () => {
+  // nodeRef evita o aviso "findDOMNode is deprecated" do react-draggable no React 18+
+  const nodeRef = useRef(null);
+
+  const techStack = [
+    {
+      name: 'React',
+      color: '#0ea5e9',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Vite',
+      color: '#8b5cf6',
+      icon: (
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinejoin="round">
+          <path d="M44.86 9.98L25.02 45.45c-.41.73-1.46.74-1.88.01L2.92 9.98c-.45-.79.23-1.76 1.13-1.6l19.86 3.55c.13.02.26.02.38 0l19.44-3.54c.9-.16 1.58.79 1.13 1.59z" />
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M33.57 3.01L19.02 5.86c-.24.05-.42.25-.43.49l-.9 15.12c-.02.36.31.63.65.55l4.05-.93c.38-.09.72.25.64.63l-1.2 5.9c-.08.4.29.74.68.62l2.5-.76c.39-.12.76.22.68.62l-1.91 9.26c-.12.58.65.9.97.4l.22-.33 11.86-23.67c.2-.4-.14-.85-.58-.76l-4.17.8c-.39.08-.73-.29-.62-.67l2.72-9.44c.12-.39-.22-.75-.61-.68z"
+          />
+        </svg>
+      ),
+    },
+    {
+      name: 'Tailwind CSS',
+      color: '#06b6d4',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
-    <Draggable>
-    <div className="absolute flx mt-[20%] z-50">
-      <div className="flx flex w-[50vw] h-[20vw] ">
-        <h1 className='flx  relative top-[-80%] left-[172%] text-blue-400 font-extrabold text-[2vw] -rotate-90'>Made By</h1>
-        <div className='flx top-[-80%] left-[150%] neumorphism-static-in  h-[20vw] bg-[#c7c7c7] rounded-full '>
-          <div className='flx grid grid-cols-1 gap-1 bg-[#c7c7c7]'>
-            {/* Primeiro SVG */}
-            
-            <div className=" neumorphism flex h-[4vw] w-[4vw]   items-center justify-center rounded-full hover:bg-[#40bfff24]">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                height="32"
-                width="32"
-               className='hover:w-[3vw] hover:h-[3vw]'
-              >
-                
-                <path
-               stroke="#b7e3ff"
-              d="M21.718 12c0-1.429-1.339-2.681-3.467-3.5.029-.18.077-.37.1-.545.217-2.058-.273-3.543-1.379-4.182-1.235-.714-2.983-.186-4.751 1.239C10.45 3.589 8.7 3.061 7.468 3.773c-1.107.639-1.6 2.124-1.379 4.182.018.175.067.365.095.545-2.127.819-3.466 2.071-3.466 3.5 0 1.429 1.339 2.681 3.466 3.5-.028.18-.077.37-.095.545-.218 2.058.272 3.543 1.379 4.182.376.213.803.322 1.235.316a5.987 5.987 0 0 0 3.514-1.56 5.992 5.992 0 0 0 3.515 1.56 2.44 2.44 0 0 0 1.236-.316c1.106-.639 1.6-2.124 1.379-4.182-.019-.175-.067-.365-.1-.545 2.132-.819 3.471-2.071 3.471-3.5Zm-6.01-7.548a1.5 1.5 0 0 1 .76.187c.733.424 1.055 1.593.884 3.212-.012.106-.043.222-.058.33-.841-.243-1.7-.418-2.57-.523a16.165 16.165 0 0 0-1.747-1.972 4.9 4.9 0 0 1 2.731-1.234Zm-7.917 8.781c.172.34.335.68.529 1.017.194.337.395.656.6.969a14.09 14.09 0 0 1-1.607-.376 14.38 14.38 0 0 1 .478-1.61Zm-.479-4.076a14.085 14.085 0 0 1 1.607-.376c-.205.313-.405.634-.6.969-.195.335-.357.677-.529 1.017-.19-.527-.35-1.064-.478-1.61ZM8.3 12a19.32 19.32 0 0 1 .888-1.75c.33-.568.69-1.118 1.076-1.65.619-.061 1.27-.1 1.954-.1.684 0 1.333.035 1.952.1a19.63 19.63 0 0 1 1.079 1.654c.325.567.621 1.15.887 1.746a18.869 18.869 0 0 1-1.953 3.403 19.218 19.218 0 0 1-3.931 0 20.169 20.169 0 0 1-1.066-1.653A19.324 19.324 0 0 1 8.3 12Zm7.816 2.25c.2-.337.358-.677.53-1.017.191.527.35 1.065.478 1.611a14.48 14.48 0 0 1-1.607.376c.202-.314.404-.635.597-.97h.002Zm.53-3.483c-.172-.34-.335-.68-.53-1.017a20.214 20.214 0 0 0-.6-.97c.542.095 1.078.22 1.606.376a14.111 14.111 0 0 1-.478 1.611h.002ZM12.217 6.34c.4.375.777.773 1.13 1.193-.37-.02-.746-.033-1.129-.033s-.76.013-1.131.033c.353-.42.73-.817 1.13-1.193Zm-4.249-1.7a1.5 1.5 0 0 1 .76-.187 4.9 4.9 0 0 1 2.729 1.233A16.253 16.253 0 0 0 9.71 7.658c-.87.105-1.728.28-2.569.524-.015-.109-.047-.225-.058-.331-.171-1.619.151-2.787.885-3.211ZM3.718 12c0-.9.974-1.83 2.645-2.506.218.857.504 1.695.856 2.506-.352.811-.638 1.65-.856 2.506C4.692 13.83 3.718 12.9 3.718 12Zm4.25 7.361c-.734-.423-1.056-1.593-.885-3.212.011-.106.043-.222.058-.331.84.243 1.697.418 2.564.524a16.37 16.37 0 0 0 1.757 1.982c-1.421 1.109-2.714 1.488-3.494 1.037Zm3.11-2.895c.374.021.753.034 1.14.034.387 0 .765-.013 1.139-.034a14.4 14.4 0 0 1-1.14 1.215 14.248 14.248 0 0 1-1.139-1.215Zm5.39 2.895c-.782.451-2.075.072-3.5-1.038a16.248 16.248 0 0 0 1.757-1.981 16.41 16.41 0 0 0 2.565-.523c.015.108.046.224.058.33.175 1.619-.148 2.789-.88 3.212Zm1.6-4.854A16.563 16.563 0 0 0 17.216 12c.352-.812.638-1.65.856-2.507 1.671.677 2.646 1.607 2.646 2.507 0 .9-.975 1.83-2.646 2.507h-.004Z"/>
-              <path d="M12.215 13.773a1.792 1.792 0 1 0-1.786-1.8v.006a1.787 1.787 0 0 0 1.786 1.794Z"/>
-            
-              </svg>
-            </div>
+    <Draggable nodeRef={nodeRef} bounds="parent" handle=".drag-handle">
+      <FloatingWidget ref={nodeRef} aria-label="Tecnologias utilizadas no projeto">
+        <DragHandle className="drag-handle" title="Arrastar widget">
+          <VerticalLabel>MADE BY</VerticalLabel>
+          <GripDots aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </GripDots>
+        </DragHandle>
 
-            {/* Segundo SVG */}
-          <div className=" neumorphism flex h-[4vw] w-[4vw]  items-center justify-center rounded-full hover:bg-[#40bfff24]">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 48 48"
-                height="32"
-                width="32"
-                 className='hover:w-[3vw] hover:h-[3vw]'
-              >
-                <path
-                  stroke="#b7e3ff"
-                 d=" M44.86,9.976L25.023,45.448c-0.41,0.732-1.462,0.737-1.878,0.008L2.915,9.979 C2.462,9.185,3.141,8.223,4.041,8.384l19.859,3.55c0.127,0.023,0.256,0.022,0.383-0.001l19.443-3.544 C44.623,8.225,45.305,9.18,44.86,9.976z"></path>
-                 <path fill='#b7e3ff' d="M33.574,3.01L19.019,5.862c-0.239,0.047-0.416,0.25-0.431,0.493l-0.895,15.121 c-0.021,0.356,0.306,0.633,0.654,0.552l4.052-0.935c0.379-0.087,0.722,0.246,0.644,0.628l-1.204,5.895 c-0.081,0.397,0.291,0.736,0.679,0.618l2.503-0.76c0.388-0.118,0.761,0.222,0.679,0.62l-1.913,9.26 c-0.12,0.579,0.651,0.895,0.972,0.398l0.215-0.332l11.86-23.669c0.199-0.396-0.144-0.848-0.579-0.764l-4.171,0.805 c-0.392,0.076-0.725-0.289-0.615-0.673l2.722-9.438C34.301,3.299,33.967,2.933,33.574,3.01z"
-                />
-              </svg>
-            </div>
-
-            {/* Terceiro SVG */}
-          <div className=" neumorphism flex h-[4vw] w-[4vw] items-center justify-center rounded-full hover:bg-[#40bfff24]">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                height="32"
-                width="32"
-                 className='hover:w-[3vw] hover:h-[3vw]'
-              >
-                <path
-                  stroke="#b7e3ff"
-                 d="M11.782 5.72a4.773 4.773 0 0 0-4.8 4.173 3.43 3.43 0 0 1 2.741-1.687c1.689 0 2.974 1.972 3.758 2.587a5.733 5.733 0 0 0 5.382.935c2-.638 2.934-2.865 3.137-3.921-.969 1.379-2.44 2.207-4.259 1.231-1.253-.673-2.19-3.438-5.959-3.318ZM6.8 11.979A4.772 4.772 0 0 0 2 16.151a3.431 3.431 0 0 1 2.745-1.687c1.689 0 2.974 1.972 3.758 2.587a5.733 5.733 0 0 0 5.382.935c2-.638 2.933-2.865 3.137-3.921-.97 1.379-2.44 2.208-4.259 1.231-1.253-.673-2.19-3.443-5.963-3.317Z"
-                />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
+        <InsetWell>
+          {techStack.map((tech) => (
+            <TechBadge
+              key={tech.name}
+              $hoverColor={tech.color}
+              data-tooltip={tech.name}
+              aria-label={tech.name}
+              tabIndex={0}
+            >
+              {tech.icon}
+            </TechBadge>
+          ))}
+        </InsetWell>
+      </FloatingWidget>
     </Draggable>
   );
-}
+};
 
 export default Techs;
+
+/* ==================== STYLED COMPONENTS ==================== */
+
+const FloatingWidget = styled.aside`
+  position: fixed;
+  right: 1.75rem;
+  bottom: 2rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0.85rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: 8px 8px 16px ${theme.shadowDark}, -8px -8px 16px ${theme.shadowLight};
+  user-select: none;
+
+  @media (max-width: 640px) {
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.7rem 0.65rem;
+  }
+`;
+
+const DragHandle = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.15rem;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+`;
+
+const VerticalLabel = styled.span`
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: ${theme.accent};
+`;
+
+const GripDots = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: ${theme.shadowDark};
+  }
+`;
+
+/* Cavidade interna (efeito cavado) onde os ícones ficam alojados */
+const InsetWell = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.65rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: inset 5px 5px 10px ${theme.shadowDark}, inset -5px -5px 10px ${theme.shadowLight};
+`;
+
+const TechBadge = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: ${theme.bg};
+  color: ${theme.text};
+  box-shadow: 4px 4px 8px ${theme.shadowDark}, -4px -4px 8px ${theme.shadowLight};
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  /* Tooltip neumórfico elegante à esquerda */
+  &::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: calc(100% + 14px);
+    padding: 0.4rem 0.75rem;
+    border-radius: 10px;
+    background-color: ${theme.bg};
+    color: ${theme.text};
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 4px 4px 8px ${theme.shadowDark}, -4px -4px 8px ${theme.shadowLight};
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(6px);
+    transition: all 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: ${({ $hoverColor }) => $hoverColor};
+    box-shadow: inset 3px 3px 6px ${theme.shadowDark}, inset -3px -3px 6px ${theme.shadowLight};
+    outline: none;
+
+    svg {
+      transform: scale(0.92);
+    }
+
+    &::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+`;
