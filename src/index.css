@@ -9,6 +9,15 @@ font-size: 5vw;
 
 }
 }
+:root {
+  color-scheme: light only;
+}
+
+html, body {
+  background-color: #e0e5ec !important;
+  color: #334155 !important;
+}
+
 
 
 @keyframes fade-in {
