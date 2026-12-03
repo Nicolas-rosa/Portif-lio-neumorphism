@@ -1,205 +1,583 @@
+import React, { useState } from 'react';
+import styled from 'styled-components';
+import {
+  Search,
+  Filter,
+  Github,
+  ExternalLink,
+  Star,
+  FolderGit2,
+} from 'lucide-react';
 
-import React from 'react';
+const theme = {
+  bg: '#e0e5ec',
+  text: '#334155',
+  textMuted: '#64748b',
+  accent: '#3b82f6',
+  starActive: '#f59e0b',
+  shadowLight: '#ffffff',
+  shadowDark: '#a3b1c6',
+};
 
 const projects = [
-    {
-        title: "Cadastro CRUD",
-        description: "This web system offers a user management interface with an aesthetic inspired by old computer terminals, combined with a green color palette. It provides functionalities for creating, reading, updating, and deleting users.",
-        imageUrl: "https://via.placeholder.com/600x400?text=Cadastro+CRUD",
-        imageAlt: "Cadastro CRUD Screenshot",
-        rating: 4,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/Cadastro-CRUD",
-        techs: ["php"],
-        tags: ["web", "CRUD", "PHP"]
-    },
-    {
-        title: "Buscar CEP",
-        description: "Java app for searching zip codes via web service. Queries zip code and returns full address using XML/dom4j. Simple and efficient.",
-        imageUrl: "https://via.placeholder.com/600x400?text=Buscar+CEP",
-        imageAlt: "Buscar CEP Screenshot",
-        rating: 3,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/Buscar_Cep",
-        techs: ["java"],
-        tags: ["Java", "API", "Zip Code"]
-    },
-    {
-        title: "Pokedex",
-        description: "My time has come as a programmer to make a pokedex, here is my version!!",
-        imageUrl: "https://via.placeholder.com/600x400?text=Pokedex",
-        imageAlt: "Pokedex Screenshot",
-        rating: 5,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/Pokedex",
-        techs: ["javascript"],
-        tags: ["JavaScript", "Pokedex", "Web"]
-    },
-    {
-        title: "RPG MASTER",
-        description: "This website serves as a valuable resource for Dungeons & Dragons (D&D) players, providing tools to help them create and customize their characters.",
-        imageUrl: "https://via.placeholder.com/600x400?text=RPG+MASTER",
-        imageAlt: "RPG MASTER Screenshot",
-        rating: 4,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/Rpg-MASTER",
-        techs: ["javascript"],
-        tags: ["D&D", "RPG", "Character Creator", "JavaScript"]
-    },
-    {
-        title: "Projeto Extensão",
-        description: "Site made in Vite, React and Tailwind to make Entrepreneurship E-books available online.",
-        imageUrl: "https://via.placeholder.com/600x400?text=Projeto+Extensão",
-        imageAlt: "Projeto Extensão Screenshot",
-        rating: 4,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/projeto-extens-o",
-        techs: ["react"],
-        tags: ["E-books", "Entrepreneurship", "React", "Vite", "Tailwind"]
-    },
-    {
-        title: "To-Do List",
-        description: "To-Do List based on anime aesthetics.",
-        imageUrl: "https://via.placeholder.com/600x400?text=To-Do+List",
-        imageAlt: "To-Do List Screenshot",
-        rating: 3,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/To-Do-List",
-        techs: ["css"],
-        tags: ["To-Do List", "CSS", "Anime"]
-    },
-    {
-        title: "Exercícios JS",
-        description: "Repository with basic JavaScript exercises. Covers conditional structures (if, else), loops (for, while), and functions. Includes practical examples such as discount calculations, grade classifications.",
-        imageUrl: "https://via.placeholder.com/600x400?text=Exercícios+JS",
-        imageAlt: "Exercícios JS Screenshot",
-        rating: 4,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/exerc-cios-JS",
-        techs: ["javascript"],
-        tags: ["JavaScript", "Exercises", "Learning"]
-    },
-    {
-        title: "Prisma - Recomendação de Filmes",
-        description: "Project created following the Alura immersion rules of 09/2024. A website that recommends movies based on an actor, genre, or movie title entered by the user.",
-        imageUrl: "https://via.placeholder.com/600x400?text=Prisma+Recomendação+de+Filmes",
-        imageAlt: "Prisma Screenshot",
-        rating: 5,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/Prisma-recomendação-de-filmes",
-        techs: ["react", "javascript"],
-        tags: ["Movies", "Recommendation", "React"]
-    },
-    {
-        title: "Gerador de Certificados em Pytho ",
-        description: "Um projeto que gera certificados personalizados com base nas informações de tabelas de execel do usuário, permitindo a criação de documentos de forma rápida e eficiente.",
-        imageUrl: "https://via.placeholder.com/600x400?text=Certificat+Gerado+por+Workbook",
-        imageAlt: "Certificat Screenshot",
-        rating: 5,
-        siteUrl: null,
-        repoUrl: "https://github.com/Nicolas-rosa/certificat-generated-by-workbook",
-        techs: ["javascript", "html", "css"],
-        tags: ["Certificados", "Documentos", "JavaScript"]
-    }, ]
+  {
+    title: 'CadastroRpg',
+    description:
+      'API REST desenvolvida com Java e Spring Boot para cadastro de personagens, itens, mobs e NPCs de RPG, utilizando PostgreSQL em contêiner Docker e arquitetura em camadas.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'CadastroRpg API Preview',
+    rating: 5,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['java', 'spring', 'postgresql', 'docker'],
+    tags: ['Java', 'Spring Boot', 'API REST', 'Docker'],
+  },
+  {
+    title: 'RPG MASTER',
+    description:
+      'SPA desenvolvida com React e Vite para jogadores de Dungeons & Dragons (D&D) criarem e personalizarem seus personagens, com SSG e otimização de SEO.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'RPG MASTER Screenshot',
+    rating: 5,
+    siteUrl: 'https://vercel.app',
+    repoUrl: 'https://github.com',
+    techs: ['react', 'javascript'],
+    tags: ['React', 'RPG', 'D&D', 'Web'],
+  },
+  {
+    title: 'FreeDownloader',
+    description:
+      'Aplicação web desenvolvida com Python e Flask integrada ao yt-dlp, hospedada na Vercel com diagnóstico e monitoramento de falhas em produção por análise de logs.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'FreeDownloader Screenshot',
+    rating: 5,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['python', 'flask'],
+    tags: ['Python', 'Flask', 'Web'],
+  },
+  {
+    title: 'Plataforma de E-books (ADS)',
+    description:
+      'Plataforma desenvolvida em React, Vite e Tailwind CSS para disponibilização de e-books de empreendedorismo, entregue e publicada em tempo recorde na Vercel.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'Projeto Extensão Screenshot',
+    rating: 5,
+    siteUrl: 'https://vercel.app',
+    repoUrl: 'https://github.com',
+    techs: ['react', 'tailwind'],
+    tags: ['React', 'Tailwind', 'E-books', 'Web'],
+  },
+  {
+    title: 'Prisma - Recomendação de Filmes',
+    description:
+      'Aplicação web criada na Imersão Alura que recomenda filmes com base em ator, gênero ou título pesquisado pelo usuário.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'Prisma Screenshot',
+    rating: 5,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['react', 'javascript'],
+    tags: ['React', 'JavaScript', 'Web'],
+  },
+  {
+    title: 'Gerador de Certificados',
+    description:
+      'Sistema que gera certificados personalizados automaticamente a partir de planilhas Excel do usuário, agilizando a emissão de documentos.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'Gerador de Certificados Screenshot',
+    rating: 4,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['python', 'javascript', 'css'],
+    tags: ['Python', 'JavaScript', 'Automação'],
+  },
+  {
+    title: 'Buscar CEP',
+    description:
+      'Aplicação Java para consulta de CEPs via web service, retornando o endereço completo por meio de leitura XML/dom4j.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'Buscar CEP Screenshot',
+    rating: 4,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['java'],
+    tags: ['Java', 'API REST'],
+  },
+  {
+    title: 'Cadastro CRUD',
+    description:
+      'Sistema web de gerenciamento de usuários com visual inspirado em terminais retrô, oferecendo operações completas de criação, leitura, edição e exclusão.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'Cadastro CRUD Screenshot',
+    rating: 4,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['php'],
+    tags: ['PHP', 'CRUD', 'Web'],
+  },
+  {
+    title: 'Pokedex',
+    description:
+      'Aplicação web interativa em JavaScript consumindo dados de Pokémon com listagem e exibição de atributos.',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'Pokedex Screenshot',
+    rating: 4,
+    siteUrl: null,
+    repoUrl: 'https://github.com',
+    techs: ['javascript', 'css'],
+    tags: ['JavaScript', 'Web'],
+  },
+];
 
-const techIcons = {
-    "python": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-    "java": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-    "node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-    "tailwind": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-plain.svg",
-    "php": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
-    "react": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-    "javascript": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-    "css": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+const techLabels = {
+  java: 'Java',
+  spring: 'Spring',
+  postgresql: 'PostgreSQL',
+  docker: 'Docker',
+  python: 'Python',
+  flask: 'Flask',
+  react: 'React',
+  javascript: 'JS',
+  tailwind: 'Tailwind',
+  php: 'PHP',
+  css: 'CSS3',
 };
 
 function StarRating({ rating }) {
-    const stars = Array.from({ length: 5 }, (_, index) => (
-        <span key={index} className={index < rating ? "text-yellow-500" : "text-gray-300"}>★</span>
-    ));
-    return <div>{stars}</div>;
+  return (
+    <RatingRow aria-label={`Avaliação ${rating} de 5 estrelas`}>
+      {Array.from({ length: 5 }, (_, index) => {
+        const filled = index < rating;
+        return (
+          <Star
+            key={index}
+            size={15}
+            fill={filled ? theme.starActive : 'none'}
+            color={filled ? theme.starActive : theme.textMuted}
+          />
+        );
+      })}
+    </RatingRow>
+  );
 }
 
 function ProjectCard({ project }) {
- return (
-        <div className="max-w-sm rounded-lg overflow-hidden shadow-lg m-4 bg-[#e0e0e0] opacity-90 hover:shadow-xl transition-shadow duration-300">
-            <img className="w-full" src={project.imageUrl} alt={project.imageAlt} />
-            <div className="px-6 py-4">
-                <div className="font-bold text-3xl text-[#40bfff] mb-2 animate-bounce">{project.title}</div>
-                <p className="text-[#4a90e2] text-base">{project.description}</p>
-                <div className="mt-2">
-                    <StarRating rating={project.rating} />
-                </div>
-                <div className="mt-4">
-                    <a href={project.repoUrl} className="text-[#007bff] hover:underline">Repositório</a>
-                </div>
-                <div className="mt-4 flex space-x-2">
-                    {project.techs.map((tech, techIndex) => {
-                        if (typeof tech === 'string' && techIcons[tech.toLowerCase()]) {
-                            return (
-                                <img key={techIndex} src={techIcons[tech.toLowerCase()]} alt={`${tech} logo`} className="w-12 h-12 rounded-full border-2 border-[#40bfff] transition-transform transform hover:scale-110" />
-                            );
-                        }
-                        return null;
-                    })}
-                </div>
-            </div>
-            <div className="px-6 pt-4 pb-2">
-                {project.tags.map((tag, tagIndex) => (
-                    <span key={tagIndex} className="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">#{tag}</span>
-                ))}
-            </div>
-        </div>
-    );
+  return (
+    <CardArticle>
+      <ImageFrame>
+        <CoverPlaceholder>
+          <FolderGit2 size={34} />
+          <span>{project.title}</span>
+        </CoverPlaceholder>
+      </ImageFrame>
+
+      <CardBody>
+        <CardHeader>
+          <ProjectTitle>{project.title}</ProjectTitle>
+          <StarRating rating={project.rating} />
+        </CardHeader>
+
+        <ProjectDescription>{project.description}</ProjectDescription>
+
+        <TechsRow>
+          {project.techs.map((tech) => {
+            const label = techLabels[tech.toLowerCase()] || tech;
+            return <TechBadge key={tech}>{label}</TechBadge>;
+          })}
+        </TechsRow>
+
+        <TagsRow>
+          {project.tags.map((tag) => (
+            <TagChip key={tag}>#{tag}</TagChip>
+          ))}
+        </TagsRow>
+
+        <ActionsRow>
+          {project.repoUrl && (
+            <ActionButton
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={16} />
+              <span>Repositório</span>
+            </ActionButton>
+          )}
+          {project.siteUrl && (
+            <ActionButton
+              href={project.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              $primary
+            >
+              <ExternalLink size={16} />
+              <span>Ver Online</span>
+            </ActionButton>
+          )}
+        </ActionsRow>
+      </CardBody>
+    </CardArticle>
+  );
 }
 
+
 function AppProject() {
-    const [searchTerm, setSearchTerm] = React.useState("");
-    const [selectedTag, setSelectedTag] = React.useState("");
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedTag, setSelectedTag] = useState('');
 
-    const filteredProjects = projects.filter(project =>
-        project.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
-        (selectedTag === "" || project.tags.includes(selectedTag))
-    );
+  const allTags = [...new Set(projects.flatMap((project) => project.tags))];
 
-    const allTags = [...new Set(projects.flatMap(project => project.tags))];
+  const filteredProjects = projects.filter((project) => {
+    const matchesSearch =
+      project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      project.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesTag = selectedTag === '' || project.tags.includes(selectedTag);
+    return matchesSearch && matchesTag;
+  });
 
-    return (
-        <div className="container mx-auto px-4">
-        <h1 className="text-4xl font-black text-center my-8 text-blue-400">Meus Projetos</h1>
-        <div className="flex justify-center mb-8">
-            <input
-                type="text"
-                placeholder="Search projects..."
-                className="px-4 py-2 border border-[#d1d5db] rounded-lg w-1/2 min-w-64 focus:outline-none focus:ring-2 focus:ring-[#40bfff] focus:border-transparent transition duration-300 shadow-md hover:shadow-lg"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+  return (
+    <PageWrapper>
+      <Container>
+        <SectionHeader>
+          <HeaderBadge>
+            <FolderGit2 size={16} />
+            <span>Portfólio Técnico</span>
+          </HeaderBadge>
+          <MainTitle>Meus Projetos</MainTitle>
+          <SubTitle>
+            Aplicações desenvolvidas em Java, Spring Boot, React, Python e automações
+          </SubTitle>
+        </SectionHeader>
+
+        <FiltersBar>
+          <SearchWell>
+            <Search size={18} />
+            <SearchInput
+              type="text"
+              placeholder="Buscar projeto por nome ou tecnologia..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
             />
-            </div>
-            <div className="flex justify-center mb-8">
-    <select
-        className=" border border-[#0064f9a3] rounded-lg w-[9vw] min-w-16 focus:outline-none focus:ring-2 focus:ring-[#40bfff] focus:border-transparent transition duration-300 shadow-md hover:shadow-lg appearance-none bg-[#c7c7c7] text-[#4670a7] cursor-pointer"
-        value={selectedTag}
-        onChange={(e) => setSelectedTag(e.target.value)}
-    >
-        <option value="" className="bg-[#f8fafc] hover:text-blue-300 text-[1vw]">All Tags</option>
-        {allTags.map((tag, index) => (
-            <option key={index} value={tag} className="bg-[#f8fafc]">{tag}</option>
-        ))}
-    </select>
-    <div className="absolute right-0 mr-4 mt-2 pointer-events-none">
-        <svg className="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 10l5 5 5-5H7z" />
-        </svg>
-    </div>
-</div>
-            <div className="flex flex-wrap justify-center">
-                {filteredProjects.map((project, index) => (
-                    <ProjectCard key={index} project={project} />
-                ))}
-            </div>
-        </div>
-    );
+          </SearchWell>
+
+          <SelectWell>
+            <Filter size={17} />
+            <TagSelect
+              value={selectedTag}
+              onChange={(e) => setSelectedTag(e.target.value)}
+              aria-label="Filtrar por tecnologia"
+            >
+              <option value="">Todas as tags</option>
+              {allTags.map((tag) => (
+                <option key={tag} value={tag}>
+                  {tag}
+                </option>
+              ))}
+            </TagSelect>
+          </SelectWell>
+ </FiltersBar>
+
+        {filteredProjects.length > 0 ? (
+          <ProjectsGrid>
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
+          </ProjectsGrid>
+        ) : (
+          <EmptyState>
+            Nenhum projeto encontrado para os filtros selecionados.
+          </EmptyState>
+        )}
+      </Container>
+    </PageWrapper>
+  );
 }
 
 export default AppProject;
+
+/* ==================== STYLED COMPONENTS ==================== */
+
+const PageWrapper = styled.section`
+  width: 100%;
+  min-height: 100vh;
+  background-color: ${theme.bg};
+  padding: 3rem 1.25rem 5rem;
+  box-sizing: border-box;
+`;
+
+const Container = styled.div`
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+`;
+
+const SectionHeader = styled.header`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+`;
+
+const HeaderBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: ${theme.accent};
+  padding: 0.45rem 1.1rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: 4px 4px 8px ${theme.shadowDark}, -4px -4px 8px ${theme.shadowLight};
+`;
+
+const MainTitle = styled.h1`
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0.25rem 0 0;
+  letter-spacing: -0.02em;
+`;
+
+const SubTitle = styled.p`
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: ${theme.textMuted};
+  margin: 0;
+  max-width: 580px;
+`;
+
+const FiltersBar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+`;
+
+const SearchWell = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 260px;
+  max-width: 480px;
+  padding: 0.85rem 1.25rem;
+  border-radius: 18px;
+  background-color: ${theme.bg};
+  color: ${theme.textMuted};
+  box-shadow: inset 4px 4px 8px ${theme.shadowDark}, inset -4px -4px 8px ${theme.shadowLight};
+
+  &:focus-within {
+    color: ${theme.accent};
+  }
+`;
+
+const SearchInput = styled.input`
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: ${theme.text};
+
+  &::placeholder {
+    color: ${theme.textMuted};
+    font-weight: 500;
+  }
+`;
+
+const SelectWell = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 200px;
+  padding: 0.85rem 1.2rem;
+  border-radius: 18px;
+  background-color: ${theme.bg};
+  color: ${theme.accent};
+  box-shadow: 5px 5px 10px ${theme.shadowDark}, -5px -5px 10px ${theme.shadowLight};
+`;
+
+const TagSelect = styled.select`
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: ${theme.text};
+  cursor: pointer;
+
+  option {
+    background-color: ${theme.bg};
+    color: ${theme.text};
+  }
+`;
+
+const ProjectsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 2rem;
+`;
+
+const CardArticle = styled.article`
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  padding: 1.25rem;
+  background-color: ${theme.bg};
+  box-shadow: 10px 10px 20px ${theme.shadowDark}, -10px -10px 20px ${theme.shadowLight};
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+`;
+
+const ImageFrame = styled.div`
+  width: 100%;
+  height: 175px;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0.4rem;
+  box-sizing: border-box;
+  background-color: ${theme.bg};
+  box-shadow: inset 3px 3px 6px ${theme.shadowDark}, inset -3px -3px 6px ${theme.shadowLight};
+`;
+
+
+const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 1.15rem;
+  gap: 0.9rem;
+`;
+
+const CardHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+`;
+
+const ProjectTitle = styled.h2`
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0;
+  line-height: 1.3;
+`;
+
+const RatingRow = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+  padding-top: 0.2rem;
+`;
+
+const ProjectDescription = styled.p`
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: ${theme.textMuted};
+  margin: 0;
+  flex: 1;
+`;
+
+const TechsRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+`;
+
+const CoverPlaceholder = styled.div`
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: ${theme.bg};
+  color: ${theme.accent};
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+`;
+
+const TechBadge = styled.span`
+  padding: 0.35rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: ${theme.accent};
+  background-color: ${theme.bg};
+  box-shadow: 3px 3px 6px ${theme.shadowDark}, -3px -3px 6px ${theme.shadowLight};
+`;
+
+
+const TagsRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+`;
+
+const TagChip = styled.span`
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: ${theme.textMuted};
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background-color: ${theme.bg};
+  box-shadow: inset 2px 2px 4px ${theme.shadowDark}, inset -2px -2px 4px ${theme.shadowLight};
+`;
+
+const ActionsRow = styled.div`
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+`;
+
+const ActionButton = styled.a`
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+  background-color: ${theme.bg};
+  color: ${({ $primary }) => ($primary ? theme.accent : theme.text)};
+  box-shadow: 4px 4px 8px ${theme.shadowDark}, -4px -4px 8px ${theme.shadowLight};
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: ${theme.accent};
+    transform: translateY(-2px);
+  }
+`;
+
+const EmptyState = styled.div`
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 22px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: ${theme.textMuted};
+  background-color: ${theme.bg};
+  box-shadow: inset 4px 4px 8px ${theme.shadowDark}, inset -4px -4px 8px ${theme.shadowLight};
+`;
