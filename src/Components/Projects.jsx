@@ -304,6 +304,10 @@ const PageWrapper = styled.section`
   background-color: ${theme.bg};
   padding: 3rem 1.25rem 5rem;
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    padding: 2rem 0.75rem 3.5rem;
+  }
 `;
 
 const Container = styled.div`
@@ -312,6 +316,10 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   gap: 2.25rem;
+
+  @media (max-width: 640px) {
+    gap: 1.5rem;
+  }
 `;
 
 const SectionHeader = styled.header`
@@ -336,7 +344,7 @@ const HeaderBadge = styled.span`
 `;
 
 const MainTitle = styled.h1`
-  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
   font-weight: 800;
   color: ${theme.text};
   margin: 0.25rem 0 0;
@@ -349,6 +357,10 @@ const SubTitle = styled.p`
   color: ${theme.textMuted};
   margin: 0;
   max-width: 580px;
+
+  @media (max-width: 640px) {
+    font-size: 0.85rem;
+  }
 `;
 
 const FiltersBar = styled.div`
@@ -356,6 +368,10 @@ const FiltersBar = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.25rem;
+
+  @media (max-width: 640px) {
+    gap: 0.75rem;
+  }
 `;
 
 const SearchWell = styled.div`
@@ -363,7 +379,7 @@ const SearchWell = styled.div`
   align-items: center;
   gap: 0.75rem;
   flex: 1;
-  min-width: 260px;
+  min-width: 240px;
   max-width: 480px;
   padding: 0.85rem 1.25rem;
   border-radius: 18px;
@@ -373,6 +389,11 @@ const SearchWell = styled.div`
 
   &:focus-within {
     color: ${theme.accent};
+  }
+
+  @media (max-width: 640px) {
+    min-width: 100%;
+    padding: 0.7rem 1rem;
   }
 `;
 
@@ -401,6 +422,11 @@ const SelectWell = styled.div`
   background-color: ${theme.bg};
   color: ${theme.accent};
   box-shadow: 5px 5px 10px ${theme.shadowDark}, -5px -5px 10px ${theme.shadowLight};
+
+  @media (max-width: 640px) {
+    width: 100%;
+    padding: 0.7rem 1rem;
+  }
 `;
 
 const TagSelect = styled.select`
@@ -423,6 +449,11 @@ const ProjectsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 2rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
 `;
 
 const CardArticle = styled.article`
@@ -433,9 +464,16 @@ const CardArticle = styled.article`
   background-color: ${theme.bg};
   box-shadow: 10px 10px 20px ${theme.shadowDark}, -10px -10px 20px ${theme.shadowLight};
   transition: transform 0.25s ease;
+  min-width: 0;
 
   &:hover {
     transform: translateY(-4px);
+  }
+
+  @media (max-width: 640px) {
+    border-radius: 18px;
+    padding: 0.7rem;
+    box-shadow: 5px 5px 10px ${theme.shadowDark}, -5px -5px 10px ${theme.shadowLight};
   }
 `;
 
@@ -448,53 +486,12 @@ const ImageFrame = styled.div`
   box-sizing: border-box;
   background-color: ${theme.bg};
   box-shadow: inset 3px 3px 6px ${theme.shadowDark}, inset -3px -3px 6px ${theme.shadowLight};
-`;
 
-
-const CardBody = styled.div`
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding-top: 1.15rem;
-  gap: 0.9rem;
-`;
-
-const CardHeader = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
-`;
-
-const ProjectTitle = styled.h2`
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: ${theme.text};
-  margin: 0;
-  line-height: 1.3;
-`;
-
-const RatingRow = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  flex-shrink: 0;
-  padding-top: 0.2rem;
-`;
-
-const ProjectDescription = styled.p`
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.6;
-  color: ${theme.textMuted};
-  margin: 0;
-  flex: 1;
-`;
-
-const TechsRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
+  @media (max-width: 640px) {
+    height: 105px;
+    border-radius: 12px;
+    padding: 0.25rem;
+  }
 `;
 
 const CoverPlaceholder = styled.div`
@@ -512,8 +509,104 @@ const CoverPlaceholder = styled.div`
   font-weight: 800;
   letter-spacing: -0.01em;
   text-align: center;
-  padding: 0 1rem;
+  padding: 0 0.75rem;
   box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    font-size: 0.78rem;
+    gap: 0.3rem;
+    padding: 0 0.4rem;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+`;
+
+const CardBody = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 1.15rem;
+  gap: 0.9rem;
+
+  @media (max-width: 640px) {
+    padding-top: 0.65rem;
+    gap: 0.5rem;
+  }
+`;
+
+const CardHeader = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+`;
+
+const ProjectTitle = styled.h2`
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: ${theme.text};
+  margin: 0;
+  line-height: 1.3;
+
+  @media (max-width: 640px) {
+    font-size: 0.9rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+`;
+
+const RatingRow = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-shrink: 0;
+  padding-top: 0.2rem;
+
+  @media (max-width: 640px) {
+    padding-top: 0;
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+`;
+
+const ProjectDescription = styled.p`
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: ${theme.textMuted};
+  margin: 0;
+  flex: 1;
+
+  @media (max-width: 640px) {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+`;
+
+const TechsRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+
+  @media (max-width: 640px) {
+    gap: 0.35rem;
+  }
 `;
 
 const TechBadge = styled.span`
@@ -524,13 +617,22 @@ const TechBadge = styled.span`
   color: ${theme.accent};
   background-color: ${theme.bg};
   box-shadow: 3px 3px 6px ${theme.shadowDark}, -3px -3px 6px ${theme.shadowLight};
-`;
 
+  @media (max-width: 640px) {
+    padding: 0.2rem 0.45rem;
+    border-radius: 7px;
+    font-size: 0.65rem;
+  }
+`;
 
 const TagsRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
 `;
 
 const TagChip = styled.span`
@@ -547,6 +649,12 @@ const ActionsRow = styled.div`
   display: flex;
   gap: 0.85rem;
   margin-top: 0.35rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+  }
 `;
 
 const ActionButton = styled.a`
@@ -568,6 +676,18 @@ const ActionButton = styled.a`
   &:hover {
     color: ${theme.accent};
     transform: translateY(-2px);
+  }
+
+  @media (max-width: 640px) {
+    padding: 0.5rem 0.6rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    gap: 0.3rem;
+
+    svg {
+      width: 13px;
+      height: 13px;
+    }
   }
 `;
 
