@@ -43,7 +43,7 @@ const Header = () => {
       <StyledHeader>
         <NavContainer>
           <LogoPill to="/" onClick={closeMenu}>
-            <span>Dev</span>Portfolio
+            <span>Full</span>Stack
           </LogoPill>
 
           <HamburgerButton
