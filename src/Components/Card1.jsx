@@ -25,13 +25,13 @@ const theme = {
 
 const personalInfo = {
   name: 'Nicolas França Castro Rosa',
-  role: 'Desenvolvedor Full-Stack',
-  age: 19,
+  role: 'Desenvolvedor Java Júnior | Spring Boot | PostgreSQL | APIs REST',
+  age: 20,
   contacts: [
     {
       id: 'email',
-      label: 'nicolasfrancacastrorosa@gmail.com',
-      href: 'mailto:nicolasfrancacastrorosa@gmail.com',
+      label: 'devncastro@gmail.com',
+      href: 'mailto:devncastro@gmail.com',
       icon: Mail,
       external: false,
     },
@@ -44,7 +44,7 @@ const personalInfo = {
     },
     {
       id: 'location',
-      label: 'Natal, RN',
+      label: 'Natal/RN, Brasil (Remoto)',
       href: null,
       icon: MapPin,
       external: false,
@@ -67,52 +67,69 @@ const personalInfo = {
 };
 
 const skills = [
-  'Desenvolvimento com React e Tailwind',
-  'Domínio do Corel Draw e ferramentas de Design',
-  'Suporte eficiente de TI',
-  'Comunicação limpa e precisa',
-  'Facilidade em Aprender',
-  'Gerenciamento de Projetos',
-  'Marketing Digital',
-  'Lógica Algorítmica',
+  'Java & Spring Boot',
+  'APIs REST & POO',
+  'PostgreSQL & Modelagem Relacional',
+  'Node.js & Python (Flask)',
+  'React, JavaScript & Tailwind CSS',
+  'Docker, Linux & SSH',
+  'Git & GitHub',
+  'Análise de Logs & Automação',
+  'GitHub Copilot (IA)',
 ];
 
 const languages = [
   { language: 'Inglês', level: 'Intermediário' },
-  { language: 'Norueguês', level: 'Básico' },
 ];
 
 const experiences = [
   {
-    title: 'Desenvolvedor Junior e Responsável pelo TI',
-    company: 'Ateliê Ouro Mar',
-    period: 'Março 2024 - Atualmente',
+    title: 'Militar Temporário — Liderança de Modernização Tecnológica',
+    company: 'Exército Brasileiro (Hospital de Guarnição de Natal - HGuN)',
+    period: 'Março 2025 - Atualmente',
     highlights: [
-      'Desenvolvimento Web com React, Tailwind e Node.js',
-      'Implementação de sistemas de segurança e ERP',
-      'Criação de conteúdo para redes sociais e campanhas de marketing digital',
-      'Gerenciamento de projetos com ferramentas como Corel Draw e Canva',
+      'Selecionado por aptidão excepcional para liderar a modernização tecnológica de 4 seções do hospital em um único ano.',
+      'Informática: manutenção preventiva/corretiva de ~300 dispositivos, sistema de gestão de tempo para reuniões e scripts de atualização remota via SSH.',
+      'Odontologia: painéis de chamada integrados ao SIGH e WhatsApp, treinamento de ~20 profissionais e aumento de 566,67% nas avaliações positivas.',
+      'ABAS & Fisioterapia: digitalização de arquivos para rede interna, correção de integrações e migração para WhatsApp Business automatizado.',
+      'COMSOC: gestão do Instagram do HGuN, marketing e tratamento de fotos em contato direto com o alto comando da 7ª Região Militar.',
     ],
   },
   {
-    title: 'Auxiliar de Faturamento',
-    company: 'Loja Lampadinha',
+    title: 'Desenvolvedor Júnior e Responsável por TI',
+    company: 'Ateliê Ouro Mar',
+    period: 'Maio 2024 - Março 2025',
+    highlights: [
+      'Desenvolvimento web com React, Tailwind CSS e Node.js, com foco em busca de produtos e experiência do usuário.',
+      'Instalação e suporte de ERP e PDV; manutenção de infraestrutura, redes, câmeras e segurança.',
+      'Gestão de ordens de serviço, cadastro de clientes e projetos, com resolução de problemas técnicos.',
+    ],
+  },
+  {
+    title: 'Assistente de Faturamento',
+    company: 'Lampadinha',
     period: 'Março 2024 - Maio 2024',
     highlights: [
-      'Domínio do sistema Winthor para emissão de notas fiscais',
-      'Suporte de TI e resolução de problemas técnicos',
-      'Atendimento ao público e desenvolvimento de habilidades de comunicação',
-      'Organização e gestão de documentos da filial',
+      'Emissão de notas fiscais e controle de estoque no ERP Winthor, com suporte técnico e resolução de problemas de TI.',
     ],
   },
   {
-    title: 'Auxiliar Administrativo',
+    title: 'Assistente Administrativo',
     company: 'Fábrica da Vivara (CONIPA)',
     period: 'Agosto 2022 - Novembro 2023',
     highlights: [
-      'Suporte a projetos em fase de testes com foco em organização e controle de produção',
-      'Criação e manutenção de planilhas de registros de ordens de produção',
-      'Experiência prática em acabamento de joias e lapidação de gemas',
+      'Planilhas de ordens de produção, acompanhamento do fluxo produtivo e apoio em testes e controle de produção.',
+    ],
+  },
+  {
+    title: 'Projetos em Destaque (Portfólio)',
+    company: 'Java/Spring Boot • React/Vite • Python/Flask',
+    period: '2024 - Atualmente',
+    highlights: [
+      'CadastroRpg: API REST com Java, Spring Boot e PostgreSQL em Docker, arquitetura em camadas e exceções personalizadas.',
+      'Rpg-MASTER: SPA com React e Vite publicada na Vercel com SSG e otimização de SEO (rpg-master.vercel.app).',
+      'FreeDownloader: Aplicação web em Python e Flask integrada ao yt-dlp, com diagnóstico de falhas por análise de logs.',
+      'Plataforma de E-books (ADS): Liderança técnica e entrega completa da aplicação web em ~1 dia após reorganização da equipe.',
     ],
   },
 ];
@@ -120,19 +137,16 @@ const experiences = [
 const education = {
   current: 'Graduando em Análise e Desenvolvimento de Sistemas - UNINASSAU',
   certifications: [
-    { name: 'Capacitação Administrativa', hours: 400, year: 2023, organization: 'ITEMM' },
-    { name: 'Imersão Inteligência Artificial', year: 2024, organization: 'Alura' },
-    { name: 'Excel Avançado', hours: 12, year: 2023, organization: 'ITEMM' },
-    { name: 'Programação Neurolinguística', hours: 10, year: 2023, organization: 'ITEMM' },
-    { name: 'Gestão de Carreira', hours: 7, year: 2023, organization: 'ITEMM' },
-    { name: 'Educação Financeira', hours: 3, year: 2023, organization: 'ITEMM' },
-    { name: 'Pacote Office', hours: 6, year: 2023, organization: 'ITEMM' },
-    { name: 'Lógica Algorítmica em C', year: 2024, organization: 'Cisco Academy' },
-    { name: 'Curso de Inglês', year: 2024, organization: 'APRENDA MAIS MEC' },
-    { name: 'Jornada Python', hours: 8, year: 2024, organization: 'Hashtag' },
+    { name: 'Sistema Operacional Linux e Redes de Computadores', year: 2025, organization: 'Udemy' },
+    { name: 'Segurança em Tecnologia da Informação', year: 2025, organization: 'Fundação Bradesco' },
+    { name: 'Fundamentos de TI: Hardware e Software', year: 2025, organization: 'Fundação Bradesco' },
     { name: 'Imersão Dev', year: 2024, organization: 'Alura' },
+    { name: 'Imersão em Inteligência Artificial', year: 2024, organization: 'Alura' },
+    { name: 'Lógica Algorítmica em C', year: 2024, organization: 'Cisco Academy' },
+    { name: 'Jornada Python', hours: 8, year: 2024, organization: 'Hashtag' },
   ],
 };
+
 
 const Card1 = () => {
   const [activeSection, setActiveSection] = useState('experience');
