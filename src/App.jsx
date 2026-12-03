@@ -12,7 +12,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <Header/>
-      <Techs/>
       <Routes>
         <Route element={<Curriculo />} path="/curriculo" />
         <Route element={<Portifolio />} path="/portifolio" />
