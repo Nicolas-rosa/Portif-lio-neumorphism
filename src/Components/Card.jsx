@@ -24,7 +24,7 @@ const floatIn = keyframes`
 `;
 
 const AvisoContainer = styled.div`
-  position: fixed;
+  position: absolute;
   top: 1.5rem;
   left: 1.5rem;
   z-index: 50;
@@ -47,8 +47,7 @@ const AvisoContainer = styled.div`
   }
 
   @media (max-width: 640px) {
-    top: auto;
-    bottom: 1rem;
+    top: 1rem;
     left: 1rem;
     right: 1rem;
     max-width: none;
@@ -56,6 +55,7 @@ const AvisoContainer = styled.div`
     border-radius: 16px;
   }
 `;
+
 
 const DragHandle = styled.div`
   display: flex;
@@ -127,7 +127,7 @@ const Aviso = () => {
   if (!visible) return null;
 
   return (
-    <Draggable nodeRef={nodeRef} bounds="parent" cancel="button">
+      <Draggable nodeRef={nodeRef} bounds="body" cancel="button">
       <AvisoContainer ref={nodeRef} title="Clique e arraste para mover">
         <DragHandle aria-hidden="true">
           <GripVertical size={16} />
