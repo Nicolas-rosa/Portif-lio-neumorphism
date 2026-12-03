@@ -17,7 +17,7 @@ return(
 <h2 class="text-[7vw] font-bold text-blue-400 mb-[4%] text-center 
 transition-transform transform hover:scale-105 
 animate-fade-in mobile:text-[10vw] ">
-    Dev FullStack
+    Dev Remoto
 </h2>
 
         <Paragrafo/>
