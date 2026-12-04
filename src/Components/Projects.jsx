@@ -32,6 +32,18 @@ const projects = [
     techs: ['java', 'spring', 'postgresql', 'docker'],
     tags: ['Java', 'Spring Boot', 'API REST', 'Docker'],
   },
+    {
+    title: 'Your-Virtual-Buddy',
+    description:
+      'Companheiro virtual com criatura 3D peluda em Three.js: emoções, sons sintetizados, língua própria com legenda e personalização. Fase 1 de um projeto com IA local (Ollama).',
+    imageUrl: 'https://placehold.co',
+    imageAlt: 'CadastroRpg API Preview',
+    rating: 5,
+    siteUrl: 'https://your-virtual-buddy.vercel.app/',
+    repoUrl: 'https://github.com',
+    techs: ['javascript'],
+    tags: ['game', 'Web', 'API REST'],
+  },
   {
     title: 'RPG MASTER',
     description:
