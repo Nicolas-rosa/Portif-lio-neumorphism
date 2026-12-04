@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styled, { createGlobalStyle } from 'styled-components';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHome, faEnvelope, faBriefcase, faFileAlt } from '@fortawesome/free-solid-svg-icons';
@@ -26,9 +26,41 @@ const GlobalStyle = createGlobalStyle`
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Mobile e Tablet (<= 1024px): sempre visível
+      if (window.innerWidth <= 1024) {
+        setIsHidden(false);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      // Desktop (> 1024px): recolhe ao descer (após 80px) e reaparece ao subir
+      if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
+        setIsHidden(true);
+      } else if (currentScrollY < lastScrollY.current) {
+        setIsHidden(false);
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, []);
 
   const navItems = [
     { to: '/', icon: faHome, label: 'Home' },
@@ -40,10 +72,10 @@ const Header = () => {
   return (
     <>
       <GlobalStyle />
-      <StyledHeader>
+      <StyledHeader $isHidden={isHidden}>
         <NavContainer>
           <LogoPill to="/" onClick={closeMenu}>
-            <span>Full</span>Stack
+            <span>Dev</span>Portfolio
           </LogoPill>
 
           <HamburgerButton
@@ -87,6 +119,11 @@ const StyledHeader = styled.header`
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  @media (min-width: 1025px) {
+    transform: ${({ $isHidden }) => ($isHidden ? 'translateY(-100%)' : 'translateY(0)')};
+  }
 `;
 
 const NavContainer = styled.div`
