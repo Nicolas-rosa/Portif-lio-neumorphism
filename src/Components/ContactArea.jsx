@@ -135,7 +135,7 @@ function Contact() {
     };
 
     const linkGIT = "https://github.com/Nicolas-rosa";
-    const linkGMAIL = "mailto:nicolasfrancacastrorosa@gmail.com";
+    const linkGMAIL = "mailto:devncastro@gmail.com";
     const linkLIN = "https://www.linkedin.com/in/nicolas-rosa-dev";
 
     return (
